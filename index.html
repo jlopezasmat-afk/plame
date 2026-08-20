@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Visor Interactivo PLAME - Tabla N° 22</title>
   
-  <!-- Tailwind CSS & Iconos Lucide -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -23,11 +22,10 @@
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 font-sans flex flex-col">
 
-  <!-- Header Principal -->
+  <!-- Header -->
   <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
       
-      <!-- Marca / Título -->
       <div class="flex items-center gap-3">
         <div class="p-2.5 bg-blue-600 text-white rounded-xl shadow-md shadow-blue-500/20">
           <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
@@ -36,44 +34,37 @@
           <h1 class="text-xl font-extrabold bg-gradient-to-r from-blue-600 to-teal-500 dark:from-blue-400 dark:to-teal-300 bg-clip-text text-transparent">
             PLAME - Tabla N° 22
           </h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Conceptos de la Planilla Electrónica</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Casillas 100: Ingresos - Trabajador</p>
         </div>
       </div>
 
-      <!-- Buscador y Controles -->
       <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
-        
-        <!-- Buscador -->
         <div class="relative w-full sm:w-64">
           <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
           <input type="text" id="searchInput" placeholder="Buscar código o concepto..." 
             class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition">
         </div>
 
-        <!-- Botón Descargar JSON -->
         <button id="downloadBtn" title="Descargar datos en JSON" class="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition shrink-0">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span class="hidden md:inline">Descargar Datos</span>
         </button>
 
-        <!-- Toggle Modo Oscuro -->
         <button id="themeToggle" title="Cambiar Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition shrink-0">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
-
       </div>
     </div>
   </header>
 
-  <!-- Contenido Principal -->
+  <!-- Principal -->
   <main class="max-w-7xl mx-auto px-6 py-8 space-y-6 flex-1 w-full">
 
-    <!-- Métricas del Sistema -->
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <section class="grid grid-cols-2 md:grid-cols-3 gap-4">
       <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Conceptos</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Conceptos Chead</p>
           <h3 id="statTotal" class="text-xl font-bold mt-1">0</h3>
         </div>
         <div class="p-2.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-xl"><i data-lucide="layers" class="w-5 h-5"></i></div>
@@ -81,21 +72,13 @@
 
       <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Con EsSalud</p>
-          <h3 id="statEsSalud" class="text-xl font-bold mt-1">0</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Categoría</p>
+          <h3 class="text-sm font-bold mt-1 text-teal-600 dark:text-teal-400">Ingresos - Trabajador</h3>
         </div>
-        <div class="p-2.5 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-xl"><i data-lucide="activity" class="w-5 h-5"></i></div>
+        <div class="p-2.5 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-xl"><i data-lucide="user-check" class="w-5 h-5"></i></div>
       </div>
 
-      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Con 5ta Cat.</p>
-          <h3 id="stat5ta" class="text-xl font-bold mt-1">0</h3>
-        </div>
-        <div class="p-2.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-xl"><i data-lucide="receipt" class="w-5 h-5"></i></div>
-      </div>
-
-      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between col-span-2 md:col-span-1">
         <div>
           <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Filtrados</p>
           <h3 id="statFiltered" class="text-xl font-bold mt-1 text-blue-600 dark:text-blue-400">0</h3>
@@ -104,18 +87,10 @@
       </div>
     </section>
 
-    <!-- Contenedor de Filtros de Categoría -->
-    <section class="border-b border-slate-200 dark:border-slate-800 pb-4">
-      <div id="categoryContainer" class="flex flex-wrap gap-2">
-        <!-- Inyectado mediante JS -->
-      </div>
-    </section>
-
     <!-- Grilla de Tarjetas -->
     <section>
       <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       
-      <!-- Estado vacío -->
       <div id="emptyState" class="hidden text-center py-12">
         <i data-lucide="search-x" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
         <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">No se encontraron conceptos coincidentes.</p>
@@ -124,9 +99,8 @@
 
   </main>
 
-  <!-- Lógica JavaScript Incorporada -->
   <script>
-    // 1. Gestión del Modo Oscuro con Memoria Local
+    // Configuración de Tema Claro / Oscuro
     const themeToggleBtn = document.getElementById('themeToggle');
 
     function initTheme() {
@@ -147,40 +121,53 @@
 
     initTheme();
 
-    // 2. Base de Datos Estructurada de la Tabla 22 del PLAME
+    // DATOS EXACTOSEXTRAÍDOS DE TU DOCUMENTO PLAME
     const plameData = [
-      { codigo: "0101", categoria: "Remuneraciones", concepto: "HABER O SALARIO BASE", definicion: "Remuneración básica otorgada al trabajador por la prestación de sus servicios.", legal: "Art. 6 DS 003-97-TR", esSalud: true, quinta: true },
-      { codigo: "0105", categoria: "Remuneraciones", concepto: "TRABAJO EN SOBRETIEMPO (HORAS EXTRAS) 25%", definicion: "Monto pagado por horas trabajadas en exceso de la jornada ordinaria.", legal: "Art. 10 DS 007-2002-TR", esSalud: true, quinta: true },
-      { codigo: "0201", categoria: "Asignaciones", concepto: "ASIGNACIÓN FAMILIAR", definicion: "Otorgada a trabajadores con hijos a cargo bajo el régimen laboral privado.", legal: "Ley 25129", esSalud: true, quinta: true },
-      { codigo: "0301", categoria: "Bonificaciones", concepto: "BONIFICACIÓN POR RIESGO DE VIDA", definicion: "Monto otorgado por labores que impliquen exposición a peligro directo.", legal: "Convenio / Decisión Empleador", esSalud: true, quinta: true },
-      { codigo: "0401", categoria: "Gratificaciones", concepto: "GRATIFICACIONES FIESTAS PATRIAS Y NAVIDAD", definicion: "Monto otorgado legalmente en los meses de Julio y Diciembre.", legal: "Ley 27735", esSalud: false, quinta: true },
-      { codigo: "0501", categoria: "Indemnizaciones", concepto: "INDEMNIZACIÓN POR DESPIDO ARBITRARIO", definicion: "Resarcimiento económico por despido injustificado.", legal: "Art. 38 DS 003-97-TR", esSalud: false, quinta: false },
-      { codigo: "0601", categoria: "Aportes Trabajador", concepto: "COMISIONES FLUJO Y MIXTA - SPP", definicion: "Descuento de la pensión privada correspondiente a la AFP.", legal: "DS 054-97-EF", esSalud: false, quinta: false },
-      { codigo: "0701", categoria: "Descuentos Trabajador", concepto: "ADELANTO DE REMUNERACIONES", definicion: "Pagos a cuenta recibidos antes del cierre del periodo de la planilla.", legal: "Art. 6 DS 001-98-TR", esSalud: false, quinta: false },
-      { codigo: "0804", categoria: "Aportes Empleador", concepto: "ESSALUD REGULAR 9%", definicion: "Aporte a cargo exclusivo del empleador para la salud del trabajador.", legal: "Ley 26790", esSalud: true, quinta: false }
+      {
+        codigo: "0101",
+        categoria: "Casillas 100: Ingresos - Trabajador",
+        concepto: "ALIMENTACIÓN PRINCIPAL EN DINERO",
+        definicion: "Corresponde al importe otorgado por concepto de desayuno, almuerzo o refrigerio de mediodía cuando lo sustituya, y la cena o comida."
+      },
+      {
+        codigo: "0102",
+        categoria: "Casillas 100: Ingresos - Trabajador",
+        concepto: "ALIMENTACIÓN PRINCIPAL EN ESPECIE",
+        definicion: "La valorización de este concepto se realizará de común acuerdo. Si las partes no se pusieran de acuerdo, regirá la que establezca el Instituto Nacional de Alimentación y Nutrición u organismo, que lo sustituya."
+      },
+      {
+        codigo: "0103",
+        categoria: "Casillas 100: Ingresos - Trabajador",
+        concepto: "COMISIONES O DESTAJO",
+        definicion: "En el caso de comisionistas, destajeros y en general de trabajadores que perciban remuneración principal imprecisa."
+      },
+      {
+        codigo: "0104",
+        categoria: "Casillas 100: Ingresos - Trabajador",
+        concepto: "COMISIONES EVENTUALES A TRABAJADORES",
+        definicion: "Aplicables a aquellos cuya remuneración regular no está constituida por comisiones."
+      },
+      {
+        codigo: "0105",
+        categoria: "Casillas 100: Ingresos - Trabajador",
+        concepto: "TRABAJO EN SOBRETIEMPO (HORAS EXTRAS) 25%",
+        definicion: "Importe mensual correspondiente al pago de las dos primeras horas laboradas en sobretiempo. Corresponde el pago de la hora de jornada normal con un recargo del 25%."
+      }
     ];
 
-    // Variables de Estado
-    let activeCategory = "all";
     let searchFilter = "";
 
-    // 3. Función de Renderizado Dinámico
     function render() {
       const container = document.getElementById("cardsContainer");
       const emptyState = document.getElementById("emptyState");
 
       const filtered = plameData.filter(item => {
-        const matchCat = activeCategory === "all" || item.categoria === activeCategory;
-        const matchSearch = item.concepto.toLowerCase().includes(searchFilter) || 
-                            item.codigo.includes(searchFilter) ||
-                            item.legal.toLowerCase().includes(searchFilter);
-        return matchCat && matchSearch;
+        return item.concepto.toLowerCase().includes(searchFilter) || 
+               item.codigo.includes(searchFilter) ||
+               item.definicion.toLowerCase().includes(searchFilter);
       });
 
-      // Actualizar Métricas Estadísticas
       document.getElementById("statTotal").textContent = plameData.length;
-      document.getElementById("statEsSalud").textContent = plameData.filter(i => i.esSalud).length;
-      document.getElementById("stat5ta").textContent = plameData.filter(i => i.quinta).length;
       document.getElementById("statFiltered").textContent = filtered.length;
 
       if (filtered.length === 0) {
@@ -197,18 +184,10 @@
               <span class="px-2.5 py-1 text-xs font-mono font-bold rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
                 CÓD: ${item.codigo}
               </span>
-              <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">${item.categoria}</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Casilla 100</span>
             </div>
             <h4 class="font-bold text-slate-900 dark:text-white mb-2 leading-snug text-sm">${item.concepto}</h4>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 line-clamp-3">${item.definicion}</p>
-          </div>
-
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-            <span class="text-slate-500 dark:text-slate-400 italic font-medium">${item.legal}</span>
-            <div class="flex gap-1">
-              <span class="px-2 py-0.5 rounded font-semibold ${item.esSalud ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">EsSalud</span>
-              <span class="px-2 py-0.5 rounded font-semibold ${item.quinta ? 'bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">5ta</span>
-            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${item.definicion}</p>
           </div>
         </div>
       `).join("");
@@ -216,40 +195,24 @@
       lucide.createIcons();
     }
 
-    // 4. Función para Descargar Archivo JSON
+    // Botón de Descarga
     document.getElementById("downloadBtn").addEventListener("click", () => {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(plameData, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", "PLAME_Tabla_22_Conceptos.json");
+      downloadAnchor.setAttribute("download", "Tabla22_PLAME_0101_0105.json");
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
     });
 
-    // 5. Escuchadores de Eventos e Inicialización
+    // Filtro de Búsqueda
     document.getElementById("searchInput").addEventListener("input", (e) => {
       searchFilter = e.target.value.toLowerCase().trim();
       render();
     });
 
     document.addEventListener("DOMContentLoaded", () => {
-      const categories = ["all", ...new Set(plameData.map(i => i.categoria))];
-      const catContainer = document.getElementById("categoryContainer");
-      
-      catContainer.innerHTML = categories.map(cat => `
-        <button class="cat-btn px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-500 transition" data-cat="${cat}">
-          ${cat === 'all' ? 'Todos los Conceptos' : cat}
-        </button>
-      `).join("");
-
-      document.querySelectorAll(".cat-btn").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          activeCategory = e.target.dataset.cat;
-          render();
-        });
-      });
-
       render();
     });
   </script>
