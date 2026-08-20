@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Visor Interactivo PLAME - Tabla N° 22</title>
   
+  <!-- Tailwind CSS & Iconos Lucide -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -22,10 +23,11 @@
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 font-sans flex flex-col">
 
-  <!-- Header -->
+  <!-- Header Principal -->
   <header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
       
+      <!-- Marca / Título -->
       <div class="flex items-center gap-3">
         <div class="p-2.5 bg-blue-600 text-white rounded-xl shadow-md shadow-blue-500/20">
           <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
@@ -34,20 +36,21 @@
           <h1 class="text-xl font-extrabold bg-gradient-to-r from-blue-600 to-teal-500 dark:from-blue-400 dark:to-teal-300 bg-clip-text text-transparent">
             PLAME - Tabla N° 22
           </h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Casillas 100: Ingresos - Trabajador</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Conceptos de la Planilla Electrónica</p>
         </div>
       </div>
 
+      <!-- Buscador y Controles -->
       <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
         <div class="relative w-full sm:w-64">
           <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
-          <input type="text" id="searchInput" placeholder="Buscar código o concepto..." 
+          <input type="text" id="searchInput" placeholder="Buscar código, concepto o sección..." 
             class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition">
         </div>
 
         <button id="downloadBtn" title="Descargar datos en JSON" class="flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition shrink-0">
           <i data-lucide="download" class="w-4 h-4"></i>
-          <span class="hidden md:inline">Descargar Datos</span>
+          <span class="hidden md:inline">Descargar JSON</span>
         </button>
 
         <button id="themeToggle" title="Cambiar Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition shrink-0">
@@ -58,13 +61,14 @@
     </div>
   </header>
 
-  <!-- Principal -->
+  <!-- Contenido Principal -->
   <main class="max-w-7xl mx-auto px-6 py-8 space-y-6 flex-1 w-full">
 
-    <section class="grid grid-cols-2 md:grid-cols-3 gap-4">
+    <!-- Métricas del Sistema -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
       <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Conceptos Chead</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Conceptos</p>
           <h3 id="statTotal" class="text-xl font-bold mt-1">0</h3>
         </div>
         <div class="p-2.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-xl"><i data-lucide="layers" class="w-5 h-5"></i></div>
@@ -72,13 +76,21 @@
 
       <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Categoría</p>
-          <h3 class="text-sm font-bold mt-1 text-teal-600 dark:text-teal-400">Ingresos - Trabajador</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Ingresos</p>
+          <h3 id="statIngresos" class="text-xl font-bold mt-1">0</h3>
         </div>
-        <div class="p-2.5 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-xl"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+        <div class="p-2.5 bg-teal-500/10 text-teal-600 dark:text-teal-400 rounded-xl"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
       </div>
 
-      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between col-span-2 md:col-span-1">
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Tributos y Descuentos</p>
+          <h3 id="statTributos" class="text-xl font-bold mt-1">0</h3>
+        </div>
+        <div class="p-2.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-xl"><i data-lucide="receipt" class="w-5 h-5"></i></div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
         <div>
           <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Filtrados</p>
           <h3 id="statFiltered" class="text-xl font-bold mt-1 text-blue-600 dark:text-blue-400">0</h3>
@@ -87,10 +99,18 @@
       </div>
     </section>
 
+    <!-- Contenedor de Filtros de Categoría -->
+    <section class="border-b border-slate-200 dark:border-slate-800 pb-4">
+      <div id="categoryContainer" class="flex flex-wrap gap-2">
+        <!-- Inyectado mediante JS -->
+      </div>
+    </section>
+
     <!-- Grilla de Tarjetas -->
     <section>
       <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       
+      <!-- Estado vacío -->
       <div id="emptyState" class="hidden text-center py-12">
         <i data-lucide="search-x" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
         <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">No se encontraron conceptos coincidentes.</p>
@@ -99,122 +119,7 @@
 
   </main>
 
-  <script>
-    // Configuración de Tema Claro / Oscuro
-    const themeToggleBtn = document.getElementById('themeToggle');
-
-    function initTheme() {
-      const savedTheme = localStorage.getItem('theme');
-      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      
-      if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    });
-
-    initTheme();
-
-    // DATOS EXACTOSEXTRAÍDOS DE TU DOCUMENTO PLAME
-    const plameData = [
-      {
-        codigo: "0101",
-        categoria: "Casillas 100: Ingresos - Trabajador",
-        concepto: "ALIMENTACIÓN PRINCIPAL EN DINERO",
-        definicion: "Corresponde al importe otorgado por concepto de desayuno, almuerzo o refrigerio de mediodía cuando lo sustituya, y la cena o comida."
-      },
-      {
-        codigo: "0102",
-        categoria: "Casillas 100: Ingresos - Trabajador",
-        concepto: "ALIMENTACIÓN PRINCIPAL EN ESPECIE",
-        definicion: "La valorización de este concepto se realizará de común acuerdo. Si las partes no se pusieran de acuerdo, regirá la que establezca el Instituto Nacional de Alimentación y Nutrición u organismo, que lo sustituya."
-      },
-      {
-        codigo: "0103",
-        categoria: "Casillas 100: Ingresos - Trabajador",
-        concepto: "COMISIONES O DESTAJO",
-        definicion: "En el caso de comisionistas, destajeros y en general de trabajadores que perciban remuneración principal imprecisa."
-      },
-      {
-        codigo: "0104",
-        categoria: "Casillas 100: Ingresos - Trabajador",
-        concepto: "COMISIONES EVENTUALES A TRABAJADORES",
-        definicion: "Aplicables a aquellos cuya remuneración regular no está constituida por comisiones."
-      },
-      {
-        codigo: "0105",
-        categoria: "Casillas 100: Ingresos - Trabajador",
-        concepto: "TRABAJO EN SOBRETIEMPO (HORAS EXTRAS) 25%",
-        definicion: "Importe mensual correspondiente al pago de las dos primeras horas laboradas en sobretiempo. Corresponde el pago de la hora de jornada normal con un recargo del 25%."
-      }
-    ];
-
-    let searchFilter = "";
-
-    function render() {
-      const container = document.getElementById("cardsContainer");
-      const emptyState = document.getElementById("emptyState");
-
-      const filtered = plameData.filter(item => {
-        return item.concepto.toLowerCase().includes(searchFilter) || 
-               item.codigo.includes(searchFilter) ||
-               item.definicion.toLowerCase().includes(searchFilter);
-      });
-
-      document.getElementById("statTotal").textContent = plameData.length;
-      document.getElementById("statFiltered").textContent = filtered.length;
-
-      if (filtered.length === 0) {
-        container.innerHTML = "";
-        emptyState.classList.remove("hidden");
-        return;
-      }
-
-      emptyState.classList.add("hidden");
-      container.innerHTML = filtered.map(item => `
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 dark:hover:border-blue-500/50 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 text-xs font-mono font-bold rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
-                CÓD: ${item.codigo}
-              </span>
-              <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Casilla 100</span>
-            </div>
-            <h4 class="font-bold text-slate-900 dark:text-white mb-2 leading-snug text-sm">${item.concepto}</h4>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${item.definicion}</p>
-          </div>
-        </div>
-      `).join("");
-
-      lucide.createIcons();
-    }
-
-    // Botón de Descarga
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(plameData, null, 2));
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", "Tabla22_PLAME_0101_0105.json");
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
-    });
-
-    // Filtro de Búsqueda
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchFilter = e.target.value.toLowerCase().trim();
-      render();
-    });
-
-    document.addEventListener("DOMContentLoaded", () => {
-      render();
-    });
-  </script>
+  <!-- Lógica JavaScript Externa -->
+  <script src="script.js"></script>
 </body>
 </html>
